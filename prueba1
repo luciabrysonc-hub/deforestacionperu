@@ -1,0 +1,31 @@
+# Clonar el repositorio
+git clone https://github.com/DS3Lab/forest-prediction.git
+cd forest-prediction/semantic_segmentation/unet
+
+# Crear entorno
+conda create --name forest-env python=3.8
+conda activate forest-env
+pip install -r requirements.txt
+
+# Configurar el archivo config.json
+{
+  "name": "Amazonia_Peru_Deforestacion",
+  "n_gpu": 1,
+  "arch": "UNet",
+  "data_loader": {
+      "data_dir": "/ruta/a/mosaicos/",
+      "batch_size": 4,
+      "shuffle": true,
+      "validation_split": 0.2
+    }
+  },
+  "loss": "FocalLoss",
+  "metrics": ["f1_score", "iou"],
+  "trainer": {
+    "type": "SentinelDataset",
+    "args": {
+    "epochs": 50,
+    "save_dir": "saved/",
+    "verbosity": 2
+  }
+}
